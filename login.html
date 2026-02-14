@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Escape Alive – Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {background:black;color:red;text-align:center;font-family:Arial;padding:30px;margin:0;overflow-x:hidden;}
+    input, button {padding:12px;width:80%;font-size:18px;margin-top:10px;}
+
+    /* BLOOD DRIP */
+    .blood-container {position: fixed; top:0; left:0; width:100%; height:120px; pointer-events:none; z-index:0;}
+    .blood-drop {position:absolute; top:0; width:20px; height:80px; background:red; border-radius:50% 50% 60% 60%; animation: drip 3s infinite ease-in-out; opacity:0.8;}
+    @keyframes drip {0%{height:0}50%{height:120px}100%{height:0}}
+
+    /* SKULL FLOAT */
+    .skull {position:fixed; font-size:30px; pointer-events:none; opacity:0.7; animation: float 4s ease-in-out infinite; z-index:0;}
+    @keyframes float {0%{transform:translateY(0px)}50%{transform:translateY(-25px)}100%{transform:translateY(0px)}}
+  </style>
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <audio id="bgmusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- BLOOD & SKULLS -->
+  <div class="blood-container">
+    <div class="blood-drop" style="left:10%; animation-delay:0s;"></div>
+    <div class="blood-drop" style="left:30%; animation-delay:1s;"></div>
+    <div class="blood-drop" style="left:50%; animation-delay:0.5s;"></div>
+    <div class="blood-drop" style="left:70%; animation-delay:1.5s;"></div>
+    <div class="blood-drop" style="left:90%; animation-delay:0.8s;"></div>
+  </div>
+  <div class="skull" style="top:10%; left:5%;">💀</div>
+  <div class="skull" style="top:30%; left:80%;">💀</div>
+  <div class="skull" style="top:60%; left:15%;">💀</div>
+  <div class="skull" style="top:75%; left:70%;">💀</div>
+  <div class="skull" style="top:50%; left:45%;">💀</div>
+
+  <h1>ESCAPE ALIVE</h1>
+  <button onclick="startMusic()">🎵 Start Music</button>
+
+  <p>Enter your name to begin</p>
+  <input type="text" id="name" placeholder="Your Name"><br><br>
+  <button onclick="login()">ENTER THE HOUSE</button>
+
+  <script>
+    function startMusic(){
+      let music = document.getElementById("bgmusic");
+      music.volume = 0.4;
+      music.play().catch(()=>alert("Click again to allow sound"));
+      localStorage.setItem("musicPlaying","true");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if(localStorage.getItem("musicPlaying")==="true"){
+        let music=document.getElementById("bgmusic");
+        music.volume=0.4;
+        music.play().catch(()=>{});
+      }
+    });
+
+    function login(){
+      let name=document.getElementById("name").value;
+      if(name===""){alert("Enter your name"); return;}
+      localStorage.setItem("player",name);
+      window.location.href="story.html";
+    }
+  </script>
+</body>
+</html>

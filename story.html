@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Escape Alive – Story</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {background:black;color:red;font-family:Arial;padding:30px;line-height:1.6;margin:0;}
+    button {padding:12px 20px;font-size:18px;}
+  </style>
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <audio id="bgmusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <h2>The House That Watches Back</h2>
+  <button onclick="startMusic()">🎵 Start Music</button>
+
+  <p>At exactly 1:13 AM, Dr. Aarav Menon was found dead inside Ravenwood House. No forced entry. No struggle.</p>
+  <p>A message in blood: <b>“Light reveals lies. Darkness hides truth.”</b></p>
+  <p>Three antique clocks stopped at 2:45 AM. Candles half-melted. Fireplace warm. Windows sealed.</p>
+  <p>Phone showed a last call at 2:30 AM, 13 seconds. Just breathing, then silence.</p>
+  <ul>
+    <li>The Cook worked in the basement.</li>
+    <li>The Butler claims he slept.</li>
+    <li>The Doctor left before midnight.</li>
+  </ul>
+  <p>A mirror shattered from inside. Footprints circled then vanished. Every door locked except the study.</p>
+  <p>No weapon. No blood trail. Only smoke. And a ticking sound no clock was making.</p>
+  <p>The house is watching. It wants to play.</p>
+
+  <button onclick="startGame()">ENTER THE HOUSE</button>
+
+  <script>
+    function startMusic(){
+      let music=document.getElementById("bgmusic");
+      music.volume=0.4;
+      music.play().catch(()=>alert("Click again to allow sound"));
+      localStorage.setItem("musicPlaying","true");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if(localStorage.getItem("musicPlaying")==="true"){
+        let music=document.getElementById("bgmusic");
+        music.volume=0.4;
+        music.play().catch(()=>{});
+      }
+    });
+
+    function startGame(){
+      window.location.href="game.html";
+    }
+  </script>
+
+</body>
+</html>
